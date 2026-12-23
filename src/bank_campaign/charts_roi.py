@@ -51,15 +51,20 @@ def render_lift_gain_roi(
     bar_colors = [PALETTE["primary"] if r["decile"] == opt["decile"] else "#94a3b8" for r in curve]
     ax2.bar([str(int(b)) + "%" for b in budgets], profits, color=bar_colors, width=0.65)
     ax2.axhline(0, color=PALETTE["slate_700"], linewidth=0.9)
+    max_p = max(profits)
+    min_p = min(0.0, min(profits))
+    ax2.set_ylim(min_p * 1.15 if min_p < 0 else 0, max_p * 1.24)
     opt_idx = next(i for i, r in enumerate(curve) if r["decile"] == opt["decile"])
+    text_x = opt_idx + 1.0 if opt_idx < 6 else opt_idx - 2.6
     ax2.annotate(
         f"Peak: ${opt['net_profit']:,.0f}\n({opt['budget_pct']:.0f}% budget)",
         xy=(opt_idx, profits[opt_idx]),
-        xytext=(min(opt_idx + 1.2, 6.2), profits[opt_idx] * 0.92),
-        arrowprops={"arrowstyle": "->", "color": PALETTE["primary"]},
-        fontsize=8.2,
+        xytext=(text_x, max_p * 1.09),
+        arrowprops={"arrowstyle": "->", "color": PALETTE["primary"], "lw": 1.2},
+        fontsize=8.3,
         fontweight="bold",
         color=PALETTE["primary"],
+        parse_math=False,
     )
     ax2.set_xlabel("Share of Audience Called")
     ax2.set_ylabel("Projected Net Profit ($k)")
@@ -68,7 +73,8 @@ def render_lift_gain_roi(
 
     assump = roi_data["assumptions"]
     subtitle = (
-        f"Assumes ${assump['cost_per_call']:.2f}/call & ${assump['revenue_per_subscription']:.0f}/subscription. "
+        f"Assumes ${assump['cost_per_call']:.2f}/call & ${assump['revenue_per_subscription']:.0f}/subscription "
+        f"(break-even {assump['cost_per_call'] / assump['revenue_per_subscription'] * 100:.1f}%). "
         f"Optimal targeting cuts call volume by {roi_data['calls_saved_pct']:.0f}% vs calling everyone."
     )
     return finalize_and_save(

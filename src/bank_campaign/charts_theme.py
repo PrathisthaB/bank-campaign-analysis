@@ -53,9 +53,9 @@ def finalize_and_save(
 ) -> Path:
     """Stamp executive title, subtitle, and source footer, then save PNG."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.text(0.04, 0.965, title, fontsize=14, fontweight="bold", color=PALETTE["slate_900"], va="top")
-    fig.text(0.04, 0.922, subtitle, fontsize=9.8, color=PALETTE["slate_500"], va="top")
-    fig.text(0.04, 0.015, f"Source: {source_note} | Associations do not imply causation.", fontsize=7.6, color=PALETTE["slate_500"])
+    fig.text(0.04, 0.965, title, fontsize=14, fontweight="bold", color=PALETTE["slate_900"], va="top", parse_math=False)
+    fig.text(0.04, 0.922, subtitle, fontsize=9.8, color=PALETTE["slate_500"], va="top", parse_math=False)
+    fig.text(0.04, 0.015, f"Source: {source_note} | Associations do not imply causation.", fontsize=7.6, color=PALETTE["slate_500"], parse_math=False)
     fig.savefig(out_path, dpi=180, facecolor=PALETTE["surface"])
     plt.close(fig)
     return out_path
