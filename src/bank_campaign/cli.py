@@ -13,7 +13,7 @@ from .charts_model import render_feature_importance, render_roc_pr_curves
 from .charts_monthly import render_monthly_macro_trend
 from .charts_overview import render_conversion_overview
 from .charts_roi import render_lift_gain_roi
-from .config import BusinessAssumptions, ProjectPaths
+from .config import BusinessAssumptions, DATA_CREDIT, LOW_SAMPLE_THRESHOLD, ProjectPaths
 from .confounding import channel_by_macro_regime, overall_channel_summary
 from .crosstabs import build_all_crosstabs
 from .dashboard_data import write_analytics_json
@@ -102,6 +102,9 @@ def run_pipeline(
 
     payload: dict[str, Any] = {
         "meta": {
+            "title": "Bank Campaign Analysis",
+            "credit": DATA_CREDIT,
+            "low_sample_threshold": LOW_SAMPLE_THRESHOLD,
             "clean_rows": len(df),
             "subscriptions": subs,
             "baseline_rate_pct": round(baseline_rate * 100, 2),

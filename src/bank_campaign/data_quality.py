@@ -11,7 +11,7 @@ from .data_loader import LoadSummary
 def run_data_quality_audit(df: pd.DataFrame, load_summary: LoadSummary) -> dict[str, Any]:
     """Produce a structured quality summary suitable for JSON export and reports."""
     unknown_profile: list[dict[str, Any]] = []
-    for col in df.select_dtypes(include=["object", "category"]).columns:
+    for col in df.select_dtypes(include=["object", "string", "category"]).columns:
         if col in {"y", "contact_attempts", "age_group", "macro_regime", "prev_contacted"}:
             continue
         unknown_count = int((df[col] == "unknown").sum())

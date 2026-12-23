@@ -116,9 +116,9 @@ PALETTE = {
 class BusinessAssumptions:
     """Default unit-economics assumptions for campaign ROI simulation."""
 
-    cost_per_call: float = 2.50
+    cost_per_call: float = 6.00
     revenue_per_subscription: float = 120.00
-    budget_fraction: float = 0.30
+    budget_fraction: float = 0.40
     daily_capacity: int = 250
 
 
